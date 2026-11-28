@@ -1,0 +1,15 @@
+# Raw data and built index are too big for Git (see README)
+data/*
+!data/sample/
+index/
+*.tmp
+.DS_Store
+
+# compiled C++ programs and build folder
+stackmole
+stackmole.exe
+test_parser
+test_lexicon
+test_index
+*.exe
+build/
