@@ -59,3 +59,7 @@ The full dump is not stored in this repository. `data/sample/Posts_sample.xml.gz
 the first 19,991 rows of `Posts.xml` from the Software Engineering Stack Exchange data dump
 (31 December 2025). Content by Stack Exchange users, licensed CC BY-SA
 (see each row's `ContentLicense`).
+To build the full index, download the dump from
+https://archive.org/download/stackexchange_20251231/stackexchange_20251231/softwareengineering.stackexchange.com.7z
+(about 377 MB), extract `Posts.xml` from it (for example with 7-Zip, or `7z x` on Linux), then run
+`./stackmole build Posts.xml`.
