@@ -9,17 +9,53 @@ It follows the design in *"The Anatomy of a Large-Scale Hypertextual Web Search 
 (Brin & Page): a lexicon, a forward index, and an inverted index split into barrels,
 all stored in files. It is written in C++17 with only the standard library and zlib.
 
-# Test sample
+## Assignment 3: lexicon, forward index, inverted index
 
-`Posts_sample.xml.gz` holds the first 19,991 rows of `Posts.xml` from the Software
-Engineering Stack Exchange data dump (31 December 2025 release). Those rows give
-1,769 questions with their answers. We use it to test the index.
+```
+config.h                 every setting in one place
+engine/
+  json.h                 tiny JSON reader/writer (helper)          (Member 1)
+  binary_io.h            save / load packed number arrays          (Member 1)
+  tokenizer.h            text -> words                             (Member 1)
+  parser.h               Posts.xml -> documents.jsonl              (Member 1)
+  docstore.h             documents + metadata on disk              (Member 1)
+  lexicon.h              word -> word ID, df, cf                   (Member 2)
+  postings.h             one word's posting list + disk format     (Member 2)
+  forward_index.h        document -> words with hit lists          (Member 3)
+  inverted_index.h       forward index -> inverted index -> barrels (Member 3)
+programs/
+  stackmole.cpp          main program: build / word / doc
+  build_index.h          the whole index with one command
+  show_index.h           prints the lexicon, forward index and barrels
+tests/                   test_parser (M1), test_lexicon (M2), test_index (M3)
+data/sample/             Posts_sample.xml.gz: 19,991 rows = 1,769 questions
+```
 
-**Licence and attribution.** The content was written by Stack Exchange users and is
-licensed under Creative Commons Attribution-ShareAlike (CC BY-SA 2.5, 3.0 or 4.0;
-each row's `ContentLicense` attribute gives its version). Source:
-https://softwareengineering.stackexchange.com. Any reuse must keep this attribution
-and the same licence.
+## Build and run
 
-The full dump is **not** stored in this repository (see the main README for how to
-download it).
+You need g++ with C++17 and zlib (Ubuntu: `sudo apt install g++ zlib1g-dev`;
+Windows: MSYS2 MinGW with `mingw-w64-ucrt-x86_64-gcc` and `mingw-w64-ucrt-x86_64-zlib`).
+
+```
+chmod +x build.sh && ./build.sh            # Windows: build.bat
+./test_parser && ./test_lexicon && ./test_index
+./stackmole build data/sample/Posts_sample.xml.gz
+./stackmole word tree                       # lexicon entry + posting list
+./stackmole doc 0                           # forward index entry of document 0
+```
+
+The index is written to `index/`:
+
+| File | What it is |
+|---|---|
+| `documents.jsonl`, `doc_offsets.bin`, `meta/` | the parsed documents |
+| `lexicon.txt` | one word per line: word, df, cf. Line number = word ID |
+| `forward_index.bin` | doc ID -> (word ID, 4 field counts, positions) |
+| `barrels/barrel_NNN.bin/.dir`, `manifest.json` | inverted index: word ID -> posting list, split into 64 barrels |
+
+## Data
+
+The full dump is not stored in this repository. `data/sample/Posts_sample.xml.gz` holds
+the first 19,991 rows of `Posts.xml` from the Software Engineering Stack Exchange data dump
+(31 December 2025). Content by Stack Exchange users, licensed CC BY-SA
+(see each row's `ContentLicense`).
