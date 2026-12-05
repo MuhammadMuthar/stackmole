@@ -42,3 +42,8 @@ const int MAX_POSITIONS_PER_WORD = 32;
 
 // Number of barrel files the inverted index is split into.
 const int NUM_BARRELS = 64;
+
+// How many posting lists / barrel directories we keep in memory (LRU caches),
+// so words that are searched again are not read from disk again.
+const int POSTINGS_CACHE_SIZE = 512;
+const int BARREL_DIRECTORY_CACHE_SIZE = 64;
