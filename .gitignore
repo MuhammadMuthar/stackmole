@@ -11,5 +11,6 @@ stackmole.exe
 test_parser
 test_lexicon
 test_index
+test_barrels
 *.exe
 build/
