@@ -14,3 +14,10 @@ test_index
 test_barrels
 *.exe
 build/
+
+# website (React)
+frontend/node_modules/
+frontend/dist/
+__pycache__/
+.venv/
+venv/
