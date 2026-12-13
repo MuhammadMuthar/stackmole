@@ -39,7 +39,7 @@ public:
     // Look up a key.  Returns true and fills `value` if it is cached
     // (and marks it as just used).
     bool get(const Key& key, Value& value) {
-        std::lock_guard<std::mutex> guard(lock);   // safe if two searches run at the same time
+        std::lock_guard<std::mutex> guard(lock);   // the merge thread may use the cache too
         auto found = map.find(key);
         if (found == map.end()) {
             misses++;
