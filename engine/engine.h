@@ -290,3 +290,4 @@ private:
 };
 
 #include "new_documents.h"
+#include "search.h"
