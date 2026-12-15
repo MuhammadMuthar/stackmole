@@ -10,6 +10,8 @@
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import SearchPage from "./pages/SearchPage.jsx";
+import AddPage from "./pages/AddPage.jsx";
+import AboutPage from "./pages/AboutPage.jsx";
 import CursorPet from "./components/CursorPet.jsx";
 import MoleHead from "./components/MoleHead.jsx";
 import { prefersReducedMotion } from "./lib/motion.js";
@@ -115,8 +117,8 @@ export default function App() {
 
       <main className="main">
         {tab === "search" && <SearchPage params={route.params} />}
-        {/* The "add documents" and "how it works" pages are added in a later commit. */}
-        {tab !== "search" && <p className="empty">The {tab} page is coming soon.</p>}
+        {tab === "add" && <AddPage />}
+        {tab === "about" && <AboutPage />}
       </main>
 
       <footer className="footer">
