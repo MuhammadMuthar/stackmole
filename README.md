@@ -181,6 +181,21 @@ python -m pytest                     # the HTTP API tests
 
 **Live demo (sample data): _add the Render URL here once the service is deployed._**
 
+### Vercel
+
+`vercel.json` holds all the settings: Vercel builds the React app, and `api/main.py` runs as one Python
+function that starts the C++ engine. On https://vercel.com/new import the repository and press **Deploy**;
+nothing has to be changed on that page.
+
+- Vercel runs the ready-made Linux program `bin/stackmole-linux-x64`. After changing the C++ code, rebuild it
+  (on Linux or WSL) and commit it:
+  `g++ -std=c++17 -O2 -pthread -static -s programs/stackmole.cpp -o bin/stackmole-linux-x64 -lz`
+- The project folder is read-only on Vercel, so the server builds the sample index in its temporary folder when
+  it starts (about a second). Documents added online are lost when Vercel starts a new server.
+- Uploaded files can be at most 4.5 MB (a Vercel limit).
+
+### Render
+
 1. Push the repository to GitHub.
 2. Optional, to enable semantic search online: after `stackmole prepare-glove`, copy
    `index/glove_vectors.npy` and `index/glove_vocab.txt` into `data/sample/` and commit them.

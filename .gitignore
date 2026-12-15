@@ -21,3 +21,9 @@ frontend/dist/
 __pycache__/
 .venv/
 venv/
+
+# Vercel and pytest
+.vercel/
+.pytest_cache/
+
+.vercel
