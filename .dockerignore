@@ -1,0 +1,14 @@
+index/
+data/*
+!data/sample/
+frontend/node_modules/
+frontend/dist/
+**/__pycache__
+.git
+.venv
+venv
+build
+stackmole
+test_algorithms
+test_indexing
+test_search
